@@ -1,0 +1,10 @@
+[
+  { "id": 1, "gift": "Wooden train set", "for": "Mateo", "loaded": false },
+  { "id": 2, "gift": "Telescope", "for": "Aiko", "loaded": false },
+  { "id": 3, "gift": "Box of 64 crayons", "for": "Priya", "loaded": false },
+  { "id": 4, "gift": "Red bicycle", "for": "Kwame", "loaded": false },
+  { "id": 5, "gift": "Snow globe", "for": "Ingrid", "loaded": false },
+  { "id": 6, "gift": "Chemistry kit", "for": "Omar", "loaded": false },
+  { "id": 7, "gift": "Ukulele", "for": "Leilani", "loaded": false },
+  { "id": 8, "gift": "Hand-knitted scarf", "for": "Grandpa Joe", "loaded": false }
+]
