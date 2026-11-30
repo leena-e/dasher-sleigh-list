@@ -12,7 +12,7 @@ export const API_URL = "";
 export const BANNER = "Ho ho ho! The sleigh leaves at midnight.";
 
 // Your team name (shown in the header).
-export const TEAM = "Team Reindeer";
+export const TEAM = "Team Dasher";
 
 // Used only when API_URL is empty.
 export const SAMPLE_GIFTS = [
