@@ -5,7 +5,7 @@
 // CAPSTONE 2: paste your API Gateway invoke URL between the quotes,
 // e.g. "https://abc123.execute-api.us-west-2.amazonaws.com/prod/gifts"
 // While this is empty, the app uses the built-in sample gifts below.
-export const API_URL = "";
+export const API_URL = "https://x835chfb26.execute-api.us-west-2.amazonaws.com/prod/gifts";
 
 // The banner shown at the top of the page. Change it, push it,
 // and watch your pipeline deliver it (Capstone 2).
