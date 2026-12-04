@@ -3,7 +3,7 @@ import boto3
  
 s3 = boto3.client("s3")
  
-BUCKET = "dasher-wishlist-962804699607"
+BUCKET = "dasher-wishlist-962804699607-tf"
 KEY = "wishlist.json"
  
  
