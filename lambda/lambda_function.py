@@ -1,16 +1,19 @@
 import json
+import os
+
 import boto3
- 
+
 s3 = boto3.client("s3")
- 
-BUCKET = "dasher-wishlist-962804699607-tf"
-KEY = "wishlist.json"
- 
- 
+
+# Supplied by Terraform (terraform/api.tf, aws_lambda_function.gifts environment).
+BUCKET = os.environ["BUCKET"]
+KEY = os.environ.get("KEY", "wishlist.json")
+
+
 def lambda_handler(event, context):
     response = s3.get_object(Bucket=BUCKET, Key=KEY)
     gifts = json.loads(response["Body"].read().decode("utf-8"))
- 
+
     return {
         "statusCode": 200,
         "headers": {
