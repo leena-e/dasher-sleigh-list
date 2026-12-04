@@ -22,7 +22,15 @@ phases:
       - docker push $REPO_URI:latest
       # The ECS deploy stage reads this file to learn which image to roll out
       - printf '[{"name":"%s","imageUri":"%s"}]' "$CONTAINER_NAME" "$REPO_URI:$IMAGE_TAG" > imagedefinitions.json
-
+      
+  # Second destination: Kubernetes (only when EKS_CLUSTER_NAME is set)
+      - |
+        if [ -n "$EKS_CLUSTER_NAME" ]; then
+          aws eks update-kubeconfig --name "$EKS_CLUSTER_NAME"
+          sed "s|IMAGE_PLACEHOLDER|$REPO_URI:$IMAGE_TAG|" k8s/deployment.yaml | kubectl apply -f -
+          kubectl apply -f k8s/service.yaml
+          kubectl rollout status deployment/sleigh-list --timeout=180s
+        fi
 artifacts:
   files:
     - imagedefinitions.json

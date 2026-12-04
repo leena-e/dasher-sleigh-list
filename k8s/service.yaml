@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sleigh-list
+spec:
+  type: LoadBalancer # asks AWS for a load balancer in front of the pods
+  selector:
+    app: sleigh-list
+  ports:
+    - port: 80
+      targetPort: 3000
+
+
+
+
+      
