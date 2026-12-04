@@ -187,6 +187,14 @@ resource "aws_iam_role_policy" "codebuild_base" {
           "s3:GetBucketLocation"
         ]
         Resource = aws_s3_bucket.artifacts.arn
+      },
+      {
+          # Allow CodeBuild to discover the EKS cluster for kubectl
+          Effect = "Allow"
+          Action = [
+            "eks:DescribeCluster"
+          ]
+          Resource = "arn:aws:eks:${var.region}:${var.account_id}:cluster/dasher-eks"
       }
     ]
   })
